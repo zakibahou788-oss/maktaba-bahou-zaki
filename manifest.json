@@ -1,0 +1,17 @@
+{
+  "name": "المكتبة العلمية الشهيد باحو العربي",
+  "short_name": "مكتبة باحو",
+  "start_url": "/maktaba-bahou-zaki/",
+  "scope": "/maktaba-bahou-zaki/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b6e4f",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

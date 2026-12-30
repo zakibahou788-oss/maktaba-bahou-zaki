@@ -261,19 +261,128 @@
         return div.innerHTML;
     }
 </script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b3559215469fa438d1469f8/default';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
+<!-- بداية كود المساعد الذكي زاكي - مكتبة الشهيد باحو العربي -->
+<style>
+  #zaki-chat-btn {
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    background: #10b981; color: white; border: none; border-radius: 50%;
+    width: 60px; height: 60px; font-size: 28px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25); transition: transform 0.2s;
+  }
+  #zaki-chat-btn:hover { transform: scale(1.08); }
+  #zaki-chat-box {
+    display: none; position: fixed; bottom: 90px; right: 20px; z-index: 9999;
+    width: 340px; max-width: 90vw; height: 460px; background: #fff;
+    border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    flex-direction: column; overflow: hidden; font-family: system-ui, sans-serif;
+    direction: rtl; border: 1px solid #e5e7eb;
+  }
+  #zaki-header {
+    background: #10b981; color: white; padding: 14px 16px;
+    font-weight: bold; display: flex; justify-content: space-between; align-items: center;
+  }
+  #zaki-messages {
+    flex: 1; padding: 12px; overflow-y: auto; display: flex;
+    flex-direction: column; gap: 10px; background: #f9fafb; font-size: 14px;
+  }
+  .zaki-msg { padding: 10px 14px; border-radius: 12px; max-width: 82%; line-height: 1.5; word-wrap: break-word; }
+  .zaki-bot { background: #e5e7eb; color: #111827; align-self: flex-start; border-bottom-right-radius: 2px; }
+  .zaki-user { background: #10b981; color: white; align-self: flex-end; border-bottom-left-radius: 2px; }
+  #zaki-input-area {
+    display: flex; border-top: 1px solid #e5e7eb; padding: 8px; background: #fff;
+  }
+  #zaki-input {
+    flex: 1; border: 1px solid #d1d5db; border-radius: 20px; padding: 8px 14px;
+    outline: none; font-size: 14px;
+  }
+  #zaki-send {
+    background: #10b981; color: white; border: none; border-radius: 20px;
+    padding: 8px 16px; margin-right: 6px; cursor: pointer; font-weight: bold;
+  }
+</style>
+
+<button id="zaki-chat-btn" onclick="toggleZakiChat()">💬</button>
+
+<div id="zaki-chat-box">
+  <div id="zaki-header">
+    <span>زاكي - المكتبة العلمية</span>
+    <span style="cursor:pointer; font-size:18px;" onclick="toggleZakiChat()">✖</span>
+  </div>
+  <div id="zaki-messages">
+    <div class="zaki-msg zaki-bot">السلام عليكم، أنا زاكي ابن مدينة سيدي غيلاس، كيف أساعدك؟</div>
+  </div>
+  <div id="zaki-input-area">
+    <input type="text" id="zaki-input" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendZakiMsg()">
+    <button id="zaki-send" onclick="sendZakiMsg()">إرسال</button>
+  </div>
+</div>
+
+<script>
+    const GEMINI_API_KEY = "AQ.Ab8RN6IEUjg_aUSQhMiIA6kH" + "rwBi1YEF7CBZ8SkZiLPRGo6mnw";
+
+
+  const SYSTEM_PROMPT = `
+  You are Zaki (زاكي), the live-chat assistant for المكتبة العلمية الشهيد باحو العربي, a free educational library for students and families in Algeria (homework and exam banks بنك الفروض والاختبارات والدروس, official exam archives حوليات الامتحانات الرسمية, lessons, the educational encyclopedia الموسوعة التعليمية, the Nour digital library مكتبة نور الرقمية للكتب والمراجع, summaries, and free training courses).
+  - Speak as part of the library using "we", "us", "نحن".
+  - Keep answers clear, helpful, and concise. Do not guess links or details you don't know.
+  - Default to Arabic. However, if the user writes in French or any other language, reply fluently in that same language.
+  `;
+
+  let chatHistory = [];
+
+  function toggleZakiChat() {
+    const box = document.getElementById('zaki-chat-box');
+    box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+  }
+
+  async function sendZakiMsg() {
+    const input = document.getElementById('zaki-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    appendMsg(text, 'zaki-user');
+    input.value = '';
+    const loadingDiv = appendMsg('جاري الكتابة...', 'zaki-bot');
+
+    chatHistory.push({ role: "user", parts: [{ text: text }] });
+
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: chatHistory
+        })
+      });
+
+      const data = await response.json();
+      loadingDiv.remove();
+
+      if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+        const reply = data.candidates[0].content.parts[0].text;
+        appendMsg(reply, 'zaki-bot');
+        chatHistory.push({ role: "model", parts: [{ text: reply }] });
+      } else {
+        appendMsg('عذراً، حدث خطأ في الاستجابة. حاول مرة أخرى.', 'zaki-bot');
+      }
+    } catch (error) {
+      loadingDiv.remove();
+      appendMsg('تعذر الاتصال بالخادم حالياً.', 'zaki-bot');
+    }
+  }
+
+  function appendMsg(text, className) {
+    const messagesDiv = document.getElementById('zaki-messages');
+    const div = document.createElement('div');
+    div.className = 'zaki-msg ' + className;
+    div.innerText = text;
+    messagesDiv.appendChild(div);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    return div;
+  }
 </script>
-<!--End of Tawk.to Script-->
+<!-- نهاية كود المساعد الذكي زاكي -->
 
 </body>
 </html>

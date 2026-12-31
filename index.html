@@ -610,17 +610,17 @@
   let chatHistory = [];
 
   function toggleZakiChat() {
-  const box = document.getElementById('zaki-chat-box');
-  const btn = document.getElementById('zaki-chat-btn');
-  if (box.style.display === 'none' || box.style.display === '') {
-    box.style.display = 'flex';
-    btn.style.display = 'none';
-  } else {
-    box.style.display = 'none';
-    btn.style.display = 'flex';
-  }
-}
+    const box = document.getElementById('zaki-chat-box');
+    const btn = document.getElementById('zaki-chat-btn');
+    const isHidden = window.getComputedStyle(box).display === 'none';
 
+    if (isHidden) {
+        box.style.setProperty('display', 'flex', 'important');
+        btn.style.setProperty('display', 'none', 'important');
+    } else {
+        box.style.setProperty('display', 'none', 'important');
+        btn.style.setProperty('display', 'flex', 'important');
+    }
 function sendQuickMsg(text) {
   document.getElementById('zaki-input').value = text;
   sendZakiMsg();

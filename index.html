@@ -305,7 +305,207 @@
 </script>
 <!-- نهاية شريط البحث -->
 <div class="container">
+<!-- بداية إضافة خزانة تمارين واختبارات -->
+<style>
+  .exams-section-wrapper {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    padding: 15px;
+    direction: rtl;
+    text-align: right;
+  }
 
+  .quick-filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .quick-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-chip {
+    background: #f0f4f2;
+    color: #1a4d33;
+    border: 1px solid #cce0d5;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .filter-chip.active {
+    background: #0b6636;
+    color: #ffffff;
+    border-color: #0b6636;
+  }
+
+  .edu-card-custom {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8ecea;
+  }
+
+  .badge-clean-custom {
+    display: inline-block;
+    background-color: #e6f4ea;
+    color: #0d652d;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .card-title-custom {
+    color: #1a1a1a;
+    font-size: 19px;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+  }
+
+  .card-desc-custom {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 15px 0;
+  }
+
+  .card-btn-custom {
+    display: inline-block;
+    background-color: #0b6636;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+</style>
+
+<!-- زر خزانة تمارين واختبارات -->
+<div style="text-align: center; margin: 10px 0;">
+  <button id="btn-toggle-exams" type="button" onclick="toggleExamsCabinet()" style="background: #ffffff; color: #0b6636; border: 2px solid #0b6636; padding: 10px 22px; border-radius: 25px; font-weight: bold; font-size: 15px; cursor: pointer; font-family: inherit;">
+    📝 فتح خزانة: تمارين واختبارات
+  </button>
+</div>
+
+<!-- محتوى خزانة تمارين واختبارات -->
+<div id="section-exams-cabinet" class="exams-section-wrapper">
+
+  <!-- شريط الفلترة السريعة للتلميذ والأولياء والأساتذة -->
+  <div class="quick-filters">
+    <button type="button" class="filter-chip active" onclick="filterExamCards('all', this)">الكل</button>
+    <button type="button" class="filter-chip" onclick="filterExamCards('primary', this)">🎒 ابتدائي</button>
+    <button type="button" class="filter-chip" onclick="filterExamCards('middle', this)">📘 متوسط</button>
+    <button type="button" class="filter-chip" onclick="filterExamCards('high', this)">🎓 ثانوي</button>
+    <button type="button" class="filter-chip" onclick="filterExamCards('teachers', this)">👨‍🏫 فضاء الأساتذة</button>
+  </div>
+
+  <!-- 1. بطاقة الدروس والملخصات -->
+  <div class="edu-card-custom filter-item primary middle high">
+    <div class="badge-clean-custom">📖 دروس وملخصات (إعلانات قليلة)</div>
+    <h3 class="card-title-custom">دروس وملخصات جميع المواد (DzExams)</h3>
+    <p class="card-desc-custom">
+      ملخصات مركزة ودروس مشروحة بصيغة PDF تساعد التلميذ والأولياء على المراجعة السريعة قبل الفروض والاختبارات لجميع الأطوار.
+    </p>
+    <a href="https://www.dzexams.com" target="_blank" rel="noopener noreferrer" class="card-btn-custom">
+      تصفح الدروس والملخصات ⬅
+    </a>
+  </div>
+
+  <!-- 2. بطاقة التمارين المحلولة -->
+  <div class="edu-card-custom filter-item primary middle high">
+    <div class="badge-clean-custom">✍️ تمارين تدريبية مع الحل</div>
+    <h3 class="card-title-custom">سلاسل تمارين محلولة (موقع الدراسة)</h3>
+    <p class="card-desc-custom">
+      تمارين تطبيقية مرفقة بالحلول النموذجية في الرياضيات، الفيزياء، اللغات، وباقي المواد لترسيخ الفهم لدى التلميذ.
+    </p>
+    <a href="https://eddirasa.com" target="_blank" rel="noopener noreferrer" class="card-btn-custom">
+      تصفح التمارين المحلولة ⬅
+    </a>
+  </div>
+
+  <!-- 3. بطاقة الفروض والاختبارات الفصلية -->
+  <div class="edu-card-custom filter-item primary middle high">
+    <div class="badge-clean-custom">📝 فروض واختبارات + التصحيح</div>
+    <h3 class="card-title-custom">بنك الفروض والاختبارات (DzMadrassa)</h3>
+    <p class="card-desc-custom">
+      نماذج فروض واختبارات مقسمة حسب الفصول الثلاثة (الأول، الثاني، الثالث) مع سلم التنقيط والتصحيح النموذجي.
+    </p>
+    <a href="https://dzmadrassa.com" target="_blank" rel="noopener noreferrer" class="card-btn-custom">
+      تحميل الفروض والاختبارات ⬅
+    </a>
+  </div>
+
+  <!-- 4. بطاقة الشهادات الرسمية -->
+  <div class="edu-card-custom filter-item middle high">
+    <div class="badge-clean-custom">🏆 تحضير الشهادات الرسمية</div>
+    <h3 class="card-title-custom">حوليات BEM و BAC مع الحلول</h3>
+    <p class="card-desc-custom">
+      جميع مواضيع شهادة التعليم المتوسط وشهادة البكالوريا للسنوات السابقة مع التصحيح الوزاري الرسمي للتدريب.
+    </p>
+    <a href="https://www.dzexams.com" target="_blank" rel="noopener noreferrer" class="card-btn-custom">
+      مواضيع البكالوريا والبيام ⬅
+    </a>
+  </div>
+
+  <!-- 5. بطاقة خاصة بالأساتذة -->
+  <div class="edu-card-custom filter-item teachers primary middle high">
+    <div class="badge-clean-custom">👨‍🏫 خاص بالأساتذة</div>
+    <h3 class="card-title-custom">مذكرات، تدرجات، ووثائق الأستاذ</h3>
+    <p class="card-desc-custom">
+      حقيبة الأستاذ الجزائري: التوزيعات السنوية، المذكرات البيداغوجية، وبنك الأسئلة الجاهزة بصيغة Word و PDF.
+    </p>
+    <a href="https://www.ency-education.net" target="_blank" rel="noopener noreferrer" class="card-btn-custom">
+      دخول فضاء الأساتذة ⬅
+    </a>
+  </div>
+
+</div>
+
+<script>
+  function toggleExamsCabinet() {
+    const cabinet = document.getElementById('section-exams-cabinet');
+    const btn = document.getElementById('btn-toggle-exams');
+    if (cabinet.style.display === 'none' || cabinet.style.display === '') {
+      cabinet.style.display = 'flex';
+      btn.innerHTML = '✖ إغلاق خزانة: تمارين واختبارات';
+      btn.style.background = '#0b6636';
+      btn.style.color = '#ffffff';
+    } else {
+      cabinet.style.display = 'none';
+      btn.innerHTML = '📝 فتح خزانة: تمارين واختبارات';
+      btn.style.background = '#ffffff';
+      btn.style.color = '#0b6636';
+    }
+  }
+
+  function filterExamCards(category, btn) {
+    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.filter-item').forEach(card => {
+      if (category === 'all' || card.classList.contains(category)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+<!-- نهاية إضافة خزانة تمارين واختبارات -->
     <!-- قسم الدروس والتعليم -->
     <div id="lessons" class="section active">
         <div id="custom-lessons"></div>

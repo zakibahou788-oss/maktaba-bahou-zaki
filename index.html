@@ -135,7 +135,172 @@
     <h1>🏛️ المكتبة العلمية الشهيد باحو العربي</h1>
     <p>منصة علمية وتعليمية مجانية لخدمة أبناء البلدية والطلبة</p>
 </header>
+<!-- بداية شريط البحث الخارجي - المكتبة العلمية الشهيد باحو العربي -->
+<style>
+  .bahou-search-wrapper {
+    max-width: 600px;
+    margin: 20px auto 15px auto;
+    padding: 0 16px;
+  }
+  .bahou-search-box {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 6px 8px 6px 6px;
+    box-shadow: 0 4px 14px rgba(13, 92, 54, 0.08);
+    transition: all 0.3s ease;
+  }
+  .bahou-search-box:focus-within {
+    border-color: #0d5c36;
+    box-shadow: 0 6px 18px rgba(13, 92, 54, 0.16);
+  }
+  .bahou-search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #1e293b;
+    background: transparent;
+    font-family: inherit;
+    padding: 8px 12px;
+  }
+  .bahou-search-input::placeholder {
+    color: #94a3b8;
+  }
+  .bahou-clear-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f5f9;
+    color: #64748b;
+    border: none;
+    border-radius: 50%;
+    min-width: 30px;
+    height: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 6px;
+    transition: all 0.2s ease;
+  }
+  .bahou-clear-btn:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+  }
+  .bahou-submit-btn {
+    background-color: #0d5c36;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+  .bahou-submit-btn:hover {
+    background-color: #094226;
+  }
+  .bahou-search-filters {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .bahou-filter-label {
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+  }
+  .bahou-filter-label:has(input:checked) {
+    background: #ecfdf5;
+    color: #0d5c36;
+    border-color: #0d5c36;
+    font-weight: 600;
+  }
+  .bahou-filter-label input {
+    accent-color: #0d5c36;
+  }
+</style>
 
+<div class="bahou-search-wrapper" dir="rtl">
+  <form id="bahouExternalForm" class="bahou-search-box">
+    <input 
+      type="text" 
+      id="bahouSearchInput" 
+      class="bahou-search-input" 
+      placeholder="ابحث في المكتبة العلمية الشهيد باحو العربي..." 
+      autocomplete="off"
+      required
+    />
+    <button type="button" id="bahouClearBtn" class="bahou-clear-btn" title="حذف النص" aria-label="حذف">✕</button>
+    <button type="submit" class="bahou-submit-btn">بحث 🔍</button>
+  </form>
+
+  <div class="bahou-search-filters">
+    <label class="bahou-filter-label">
+      <input type="radio" name="searchScope" value="edu" checked> المواقع التعليمية الجزائرية
+    </label>
+    <label class="bahou-filter-label">
+      <input type="radio" name="searchScope" value="pdf"> كتب وملفات PDF
+    </label>
+    <label class="bahou-filter-label">
+      <input type="radio" name="searchScope" value="all"> بحث عام
+    </label>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const searchForm = document.getElementById("bahouExternalForm");
+    const searchInput = document.getElementById("bahouSearchInput");
+    const clearBtn = document.getElementById("bahouClearBtn");
+
+    searchInput.addEventListener("input", function () {
+      clearBtn.style.display = this.value.trim().length > 0 ? "flex" : "none";
+    });
+
+    clearBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      clearBtn.style.display = "none";
+      searchInput.focus();
+    });
+
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const query = searchInput.value.trim();
+      if (!query) return;
+
+      const scope = document.querySelector('input[name="searchScope"]:checked').value;
+      let finalQuery = query;
+
+      if (scope === "edu") {
+        finalQuery = query + " site:.dz";
+      } else if (scope === "pdf") {
+        finalQuery = query + " filetype:pdf";
+      }
+
+      const url = new URL("https://www.google.com/search");
+      url.searchParams.set("q", finalQuery);
+
+      window.open(url.toString(), "_blank", "noopener,noreferrer");
+    });
+  })();
+</script>
+<!-- نهاية شريط البحث -->
 <div class="container">
 
     <!-- قسم الدروس والتعليم -->

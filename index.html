@@ -506,6 +506,141 @@
   }
 </script>
 <!-- نهاية إضافة خزانة تمارين واختبارات -->
+    <!-- بداية إضافة خزانة المنصات الرسمية والمجانية بدون إعلانات -->
+<style>
+  .official-section-wrapper {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    padding: 15px;
+    direction: rtl;
+    text-align: right;
+  }
+
+  .off-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8ecea;
+    border-right: 4px solid #0b6636;
+  }
+
+  .badge-noads {
+    display: inline-block;
+    background-color: #e6f4ea;
+    color: #0d652d;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .off-title {
+    color: #1a1a1a;
+    font-size: 18px;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+  }
+
+  .off-desc {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 15px 0;
+  }
+
+  .off-btn {
+    display: inline-block;
+    background-color: #0b6636;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+</style>
+
+<!-- زر خزانة المنصات التعليمية الرسمية (بدون إعلانات) -->
+<div style="text-align: center; margin: 10px 0;">
+  <button id="btn-toggle-official" type="button" onclick="toggleOfficialCabinet()" style="background: #ffffff; color: #0b6636; border: 2px solid #0b6636; padding: 10px 22px; border-radius: 25px; font-weight: bold; font-size: 15px; cursor: pointer; font-family: inherit;">
+    🇩🇿 خزانة المنصات التعليمية (بدون إعلانات)
+  </button>
+</div>
+
+<!-- محتوى خزانة المنصات الأربعة المختارة -->
+<div id="section-official-cabinet" class="official-section-wrapper">
+
+  <!-- 1. فضاء الأولياء -->
+  <div class="off-card">
+    <div class="badge-noads">🇩🇿 وزارة التربية الوطنية (بدون إعلانات)</div>
+    <h3 class="off-title">فضاء الأولياء (Awlyaa)</h3>
+    <p class="off-desc">
+      المنصة الرسمية لمتابعة كشوف النقاط الفصلية، غيابات التلاميذ، التحويلات المدرسية، ونتائج الامتحانات مجاناً وبدون أي إعلانات.
+    </p>
+    <a href="https://awlyaa.education.dz" target="_blank" rel="noopener noreferrer" class="off-btn">
+      الدخول إلى فضاء الأولياء ⬅
+    </a>
+  </div>
+
+  <!-- 2. أرضية المعلام (ONEFD) -->
+  <div class="off-card">
+    <div class="badge-noads">🇩🇿 تعليم عن بعد (بدون إعلانات)</div>
+    <h3 class="off-title">أرضية المعلام - الدروس الرقمية (ONEFD)</h3>
+    <p class="off-desc">
+      منصة تفاعلية تابعة للديوان الوطني للتعليم والتكوين عن بعد توفر دروساً وفروضاً إلكترونية للمتوسط والثانوي بدون إعلانات.
+    </p>
+    <a href="https://www.onefd.edu.dz" target="_blank" rel="noopener noreferrer" class="off-btn">
+      الدخول إلى أرضية المعلام ⬅
+    </a>
+  </div>
+
+  <!-- 3. منصة تقييم المكتسبات -->
+  <div class="off-card">
+    <div class="badge-noads">🇩🇿 الطور الابتدائي (بدون إعلانات)</div>
+    <h3 class="off-title">منصة تقييم المكتسبات (Taqiim)</h3>
+    <p class="off-desc">
+      الأرضية الرقمية الرسمية لوزارة التربية الوطنية الخاصة بمتابعة وتقييم مكتسبات تلاميذ مرحلة التعليم الابتدائي.
+    </p>
+    <a href="https://taqiim.education.dz" target="_blank" rel="noopener noreferrer" class="off-btn">
+      دخول منصة تقييم المكتسبات ⬅
+    </a>
+  </div>
+
+  <!-- 4. منصة خطوة التعليمية -->
+  <div class="off-card">
+    <div class="badge-noads">✨ منصة جزائرية نظيفة (بدون إعلانات)</div>
+    <h3 class="off-title">منصة خطوة التعليمية (Khottwa)</h3>
+    <p class="off-desc">
+      منصة جزائرية حديثة توفر دروساً وامتحانات وحلولاً لجميع الأطوار (ابتدائي، متوسط، ثانوي) مجاناً بواجهة خالية من الإعلانات.
+    </p>
+    <a href="https://khottwa.com" target="_blank" rel="noopener noreferrer" class="off-btn">
+      ابدأ التعلم مجاناً ⬅
+    </a>
+  </div>
+
+</div>
+
+<script>
+  function toggleOfficialCabinet() {
+    const cabinet = document.getElementById('section-official-cabinet');
+    const btn = document.getElementById('btn-toggle-official');
+    if (cabinet.style.display === 'none' || cabinet.style.display === '') {
+      cabinet.style.display = 'flex';
+      btn.innerHTML = '✖ إغلاق خزانة المنصات التعليمية';
+      btn.style.background = '#0b6636';
+      btn.style.color = '#ffffff';
+    } else {
+      cabinet.style.display = 'none';
+      btn.innerHTML = '🇩🇿 خزانة المنصات التعليمية (بدون إعلانات)';
+      btn.style.background = '#ffffff';
+      btn.style.color = '#0b6636';
+    }
+  }
+</script>
+<!-- نهاية إضافة خزانة المنصات الرسمية والمجانية بدون إعلانات -->
     <!-- قسم الدروس والتعليم -->
     <div id="lessons" class="section active">
         <div id="custom-lessons"></div>

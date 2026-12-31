@@ -620,10 +620,13 @@
         box.style.setProperty('display', 'none', 'important');
         btn.style.setProperty('display', 'flex', 'important');
     }
-function sendQuickMsg(text) {
-  document.getElementById('zaki-input').value = text;
-  sendZakiMsg();
-}
+    }
+
+  function sendQuickMsg(text) {
+    document.getElementById('zaki-input').value = text;
+    sendZakiMsg();
+  }
+
 
 
   async function sendZakiMsg() {

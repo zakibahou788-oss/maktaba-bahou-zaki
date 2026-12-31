@@ -438,7 +438,11 @@ function sendQuickMsg(text) {
     messagesDiv.appendChild(div);
     messagesDiv.scrollTop = messagesDiv.scrollHeight;
     return div;
-  }
+}
+
+document.getElementById('zaki-input').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') sendZakiMsg();
+});
 </script>
 <!-- نهاية كود المساعد الذكي زاكي -->
 

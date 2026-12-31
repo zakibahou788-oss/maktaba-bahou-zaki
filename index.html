@@ -346,6 +346,12 @@
   </div>
   <div id="zaki-messages">
     <div class="zaki-msg zaki-bot">السلام عليكم، أنا زاكي ابن مدينة سيدي غيلاس، كيف أساعدك؟</div>
+      <div id="zaki-quick-replies" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+  <button onclick="sendQuickMsg('أريد تحميل الكتب المدرسية الرسمية')" style="background:#ecfdf5; color:#047857; border:1px solid #10b981; border-radius:12px; padding:5px 10px; font-size:12px; cursor:pointer;">📚 الكتب المدرسية</button>
+  <button onclick="sendQuickMsg('أين أجد الفروض والاختبارات؟')" style="background:#ecfdf5; color:#047857; border:1px solid #10b981; border-radius:12px; padding:5px 10px; font-size:12px; cursor:pointer;">📝 الفروض والاختبارات</button>
+  <button onclick="sendQuickMsg('لخص لي درساً من فضلك')" style="background:#ecfdf5; color:#047857; border:1px solid #10b981; border-radius:12px; padding:5px 10px; font-size:12px; cursor:pointer;">💡 تلخيص درس</button>
+</div>
+
   </div>
   <div id="zaki-input-area">
     <input type="text" id="zaki-input" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendZakiMsg()">

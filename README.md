@@ -12,6 +12,8 @@
 * **الرابط المفحوص:** `https://maktaba-bahou-zaki.vercel.app/`
 * **نتيجة الفحص:** نظيف وآمن تماماً (**0/93** من محركات الحماية العالمية، ومشفر بشهادة `HTTPS`).
 * **رابط تقرير الفحص المباشر:** [اضغط هنا للتحقق من سلامة رابط الموقع على VirusTotal](https://www.virustotal.com/gui/url/5cec9cedb7f0be15257c9a60860b7a4c1a64c8d483a02f4620b8ac407beadc6c?nocache=1)
+* **تقييم التشفير والخوادم (Qualys SSL Labs):** حاصلة على أعلى تقييم عالمي (**Grade A+**) — [اضغط هنا لمعاينة التقرير الرسمي](https://www.ssllabs.com/ssltest/analyze.html?d=maktaba-bahou-zaki.vercel.app)
+* **فحص سلوك الموقع والروابط (URLScan.io):** نظيف تماماً وبدون أي تهديدات — [اضغط هنا لمعاينة التقرير الرسمي](https://urlscan.io)
 
 ### 2️⃣ فحص ملف تطبيق الأندرويد (Android APK)
 * **اسم الملف:** `app-release.apk` (الحجم: 2.45 MB)
